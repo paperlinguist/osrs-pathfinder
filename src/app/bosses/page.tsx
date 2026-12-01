@@ -15,6 +15,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import {
   EMPTY_OWNED,
   buildOwnedIndex,
@@ -46,7 +47,11 @@ import {
   type PresetCheck,
 } from "@/lib/boss-readiness";
 import { suggestUpgrades, type UpgradeReport, type UpgradeSuggestion } from "@/lib/upgrade-advisor";
-import { optimizeLoadout, type LoadoutOptimization } from "@/lib/loadout-optimizer";
+import {
+  optimizeLoadout,
+  type LoadoutOptimization,
+  type SlotUpgrade,
+} from "@/lib/loadout-optimizer";
 import { resolveChain } from "@/lib/resolver";
 import { useToast } from "@/hooks/use-toast";
 import { APP_BUILD, APP_VERSION, REPO_URL } from "@/lib/version";
@@ -174,6 +179,8 @@ export default function BossesPage() {
   /** increments on every boss selection so re-selecting the current boss still
    *  re-triggers the scroll-to-detail effect */
   const [scrollTick, setScrollTick] = useState(0);
+  /** apply comfort upgrades into the main slot rows (default on, persisted) */
+  const [applyUpgrades, setApplyUpgrades] = useState(true);
   /** advisor open state lives here so the header shortcut can open it */
   const [advisorOpen, setAdvisorOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -212,6 +219,8 @@ export default function BossesPage() {
         const arr = JSON.parse(a);
         if (Array.isArray(arr)) setAdded(arr.filter((k): k is string => typeof k === "string"));
       }
+      // default ON unless the visitor explicitly turned it off
+      if (localStorage.getItem("osrs-qp-optimized-slots") === "off") setApplyUpgrades(false);
     } catch {
       /* corrupt saves — start fresh */
     }
@@ -907,6 +916,14 @@ export default function BossesPage() {
               coins={owned.coins}
               planned={plannedKeys}
               optimizations={optimizations}
+              applyUpgrades={applyUpgrades}
+              onToggleApplyUpgrades={() => {
+                setApplyUpgrades((v) => {
+                  const next = !v;
+                  localStorage.setItem("osrs-qp-optimized-slots", next ? "on" : "off");
+                  return next;
+                });
+              }}
             />
           </div>
         )}
@@ -1215,13 +1232,22 @@ function BossDetail({
   coins,
   planned,
   optimizations,
+  applyUpgrades,
+  onToggleApplyUpgrades,
 }: {
   boss: Boss;
   verdict: BossVerdict;
   coins: number | null;
   planned: Set<string>;
   optimizations: Map<string, LoadoutOptimization | null> | null;
+  applyUpgrades: boolean;
+  onToggleApplyUpgrades: () => void;
 }) {
+  // the toggle only matters when personal optimizations exist for some preset
+  const hasUpgrades =
+    optimizations !== null &&
+    [...optimizations.values()].some((o) => (o?.upgrades.length ?? 0) > 0);
+
   return (
     <div className="space-y-4">
       {/* requirements */}
@@ -1356,6 +1382,25 @@ function BossDetail({
         </CardContent>
       </Card>
 
+      {/* optimized-loadout toggle — applies comfort upgrades into the slot
+          rows below (wiki picks stay visible per row) */}
+      {hasUpgrades && (
+        <div className="flex items-center gap-3 rounded-lg border border-emerald-800/40 bg-emerald-950/20 px-3 py-2">
+          <Switch
+            checked={applyUpgrades}
+            onCheckedChange={onToggleApplyUpgrades}
+            aria-label="Apply comfort upgrades to loadouts"
+          />
+          <div className="min-w-0 text-xs">
+            <p className="font-medium text-emerald-200">Enable owned upgrades</p>
+            <p className="text-stone-500">
+              Loadouts show the best gear you own or can afford in each slot — the wiki pick
+              stays noted underneath. Off shows the wiki presets as written.
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* presets */}
       {verdict.presets.map((p) => (
         <PresetCard
@@ -1364,6 +1409,7 @@ function BossDetail({
           coins={coins}
           planned={planned}
           optimization={optimizations?.get(p.preset.name) ?? null}
+          applyUpgrades={applyUpgrades}
         />
       ))}
     </div>
@@ -1377,17 +1423,22 @@ function PresetCard({
   coins,
   planned,
   optimization,
+  applyUpgrades,
 }: {
   presetCheck: PresetCheck;
   coins: number | null;
   planned: Set<string>;
   /** comfort upgrades for this preset (null = no items import / nothing better) */
   optimization: LoadoutOptimization | null;
+  /** swap upgraded items into the main slot rows (page-level toggle) */
+  applyUpgrades: boolean;
 }) {
   const { preset, style, items, ownedCount, knownOwned, missingCost, affordableCount, overBudgetCount } =
     presetCheck;
   const bySlot = new Map(items.map((i) => [i.slotKey, i]));
   const totalSlots = items.length;
+  const upBySlot = new Map((optimization?.upgrades ?? []).map((u) => [u.slotKey, u]));
+  const optimizedOn = applyUpgrades && upBySlot.size > 0;
 
   // missing + buyable items as a cheapest-first shopping list with running total
   const shoppingList = items
@@ -1479,6 +1530,32 @@ function PresetCard({
           </details>
         )}
 
+        {/* optimized-loadout summary — the applied view's rollup line */}
+        {optimizedOn && (
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-stone-400">
+            <span className="inline-flex items-center gap-1 font-medium text-emerald-300">
+              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden />
+              Optimized for your bank
+            </span>
+            <span>
+              {optimization!.upgrades.length} slot{optimization!.upgrades.length === 1 ? "" : "s"} upgraded
+            </span>
+            <span className="text-stone-500">·</span>
+            <span>
+              {optimization!.upgrades.length - optimization!.buyCount} from your bank ·{" "}
+              {optimization!.buyCount} to buy
+            </span>
+            {optimization!.buyCount > 0 && (
+              <span className="text-stone-500">
+                ({formatPrice(optimization!.totalCost)}
+                {coins !== null &&
+                  (optimization!.totalCost <= coins ? " — within budget" : "")}
+                )
+              </span>
+            )}
+          </p>
+        )}
+
         {/* slot rows — skipped for note-only presets (empty slots) */}
         {totalSlots > 0 && (
         <div className="divide-y divide-stone-800/70 rounded-md border border-stone-800 bg-stone-950/40">
@@ -1492,18 +1569,28 @@ function PresetCard({
                 check={check}
                 style={style}
                 planned={planned}
+                upgrade={optimizedOn ? upBySlot.get(k) : undefined}
               />
             );
           })}
         </div>
         )}
 
-        {/* comfort upgrades — better gear you own or could buy within budget,
-            plus the near-misses explaining slots that stayed put */}
-        {optimization && (optimization.upgrades.length > 0 || optimization.nearMisses.length > 0) && (
+        {/* comfort upgrades — in the applied view the upgrades live in the slot
+            rows above, so only the near-miss explanations remain here; the
+            classic panel (list + near-misses) shows when the toggle is off */}
+        {optimization &&
+          (optimizedOn
+            ? optimization.nearMisses.length > 0
+            : optimization.upgrades.length > 0 || optimization.nearMisses.length > 0) && (
           <details className="rounded-md border border-emerald-800/40 bg-emerald-950/20 px-3 py-2">
             <summary className="cursor-pointer select-none text-xs font-medium text-emerald-200 marker:text-emerald-800/60 hover:text-emerald-100">
-              {optimization.upgrades.length > 0 ? (
+              {optimizedOn ? (
+                <>
+                  Just out of reach — {optimization.nearMisses.length} better option
+                  {optimization.nearMisses.length === 1 ? "" : "s"}
+                </>
+              ) : optimization.upgrades.length > 0 ? (
                 <>
                   Comfort upgrades — {optimization.upgrades.length} slot
                   {optimization.upgrades.length === 1 ? "" : "s"} could be better
@@ -1521,93 +1608,42 @@ function PresetCard({
               )}
             </summary>
             <div className="mt-2 space-y-1">
-              {optimization.upgrades.map((u) => (
-                <div key={u.slotKey} className="flex flex-wrap items-baseline gap-x-2 text-xs">
-                  <span className="w-16 shrink-0 text-[11px] uppercase tracking-wide text-stone-500">
-                    {SLOT_LABELS[u.slotKey]}
-                  </span>
-                  <span className="text-stone-500">{u.fromName}</span>
-                  <span className="text-emerald-400" aria-hidden>
-                    →
-                  </span>
-                  <a
-                    href={wikiUrl(u.toItem.name)}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="font-medium text-stone-200 hover:text-amber-300 hover:underline"
-                  >
-                    {u.toItem.name}
-                  </a>
-                  <span className="text-[11px] tabular-nums text-emerald-400/90">
-                    {u.gain > 0 ? `+${u.gain} score` : `+${u.defGain} def`}
-                  </span>
-                  <span className="ml-auto">
-                    {u.source === "owned" ? (
-                      <Badge className="border-emerald-800/50 bg-emerald-950/40 text-emerald-300">
-                        <CheckCircle2 className="h-3 w-3 mr-0.5" aria-hidden />
-                        in your bank
-                      </Badge>
-                    ) : (
-                      <Badge className="border-amber-800/50 bg-amber-950/30 text-amber-300">
-                        buy · {formatPrice(u.price ?? 0)}
-                      </Badge>
-                    )}
-                  </span>
-                </div>
-              ))}
-              {optimization.nearMisses.length > 0 && (
-                <div className="space-y-0.5 border-t border-stone-800/60 pt-1.5">
-                  <p className="text-[10px] font-semibold uppercase tracking-wide text-stone-600">
-                    Just out of reach
-                  </p>
-                  {optimization.nearMisses.map((m) => (
-                    <div
-                      key={m.slotKey}
-                      className="flex flex-wrap items-baseline gap-x-2 text-[11px] text-stone-500"
+              {!optimizedOn &&
+                optimization.upgrades.map((u) => (
+                  <div key={u.slotKey} className="flex flex-wrap items-baseline gap-x-2 text-xs">
+                    <span className="w-16 shrink-0 text-[11px] uppercase tracking-wide text-stone-500">
+                      {SLOT_LABELS[u.slotKey]}
+                    </span>
+                    <span className="text-stone-500">{u.fromName}</span>
+                    <span className="text-emerald-400" aria-hidden>
+                      →
+                    </span>
+                    <a
+                      href={wikiUrl(u.toItem.name)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-medium text-stone-200 hover:text-amber-300 hover:underline"
                     >
-                      <span className="w-16 shrink-0 uppercase tracking-wide text-stone-600">
-                        {SLOT_LABELS[m.slotKey]}
-                      </span>
-                      <a
-                        href={wikiUrl(m.item.name)}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-stone-400 hover:text-amber-300 hover:underline"
-                      >
-                        {m.item.name}
-                      </a>
-                      <span className="tabular-nums">
-                        {m.gain > 0 ? `+${m.gain}` : `+${m.defGain} def`}
-                      </span>
-                      <span className="ml-auto text-stone-600">
-                        {m.reason === "locked" ? (
-                          <>
-                            {m.owned && (
-                              <span className="mr-1 text-emerald-500/80">in your bank ·</span>
-                            )}
-                            equip at{" "}
-                            {m.locks
-                              .slice(0, 3)
-                              .map((l) =>
-                                l.type === "level"
-                                  ? `${l.skill} ${l.required}`
-                                  : `quest: ${questName(l.key)}`,
-                              )
-                              .join(" · ")}
-                          </>
-                        ) : m.reason === "over-budget" ? (
-                          <>
-                            {formatPrice(m.price ?? 0)}
-                            {coins !== null && ` — over your ${formatPrice(coins)}`}
-                          </>
-                        ) : (
-                          "untradeable — earn it"
-                        )}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              )}
+                      {u.toItem.name}
+                    </a>
+                    <span className="text-[11px] tabular-nums text-emerald-400/90">
+                      {u.gain > 0 ? `+${u.gain} score` : `+${u.defGain} def`}
+                    </span>
+                    <span className="ml-auto">
+                      {u.source === "owned" ? (
+                        <Badge className="border-emerald-800/50 bg-emerald-950/40 text-emerald-300">
+                          <CheckCircle2 className="h-3 w-3 mr-0.5" aria-hidden />
+                          in your bank
+                        </Badge>
+                      ) : (
+                        <Badge className="border-amber-800/50 bg-amber-950/30 text-amber-300">
+                          buy · {formatPrice(u.price ?? 0)}
+                        </Badge>
+                      )}
+                    </span>
+                  </div>
+                ))}
+              <NearMissList nearMisses={optimization.nearMisses} coins={coins} />
               <p className="pt-1 text-[11px] leading-relaxed text-stone-500">
                 Each slot takes the pool&apos;s best option you own or can afford (attack +
                 damage score, like the upgrade advisor), walking down to mid-tiers when the
@@ -1651,6 +1687,71 @@ function PresetCard({
   );
 }
 
+/* --------------------------------------------------------- near misses */
+
+/** "just out of reach" rows — shared by the classic comfort panel and the
+ *  applied (optimized-slots) view */
+function NearMissList({
+  nearMisses,
+  coins,
+}: {
+  nearMisses: LoadoutOptimization["nearMisses"];
+  coins: number | null;
+}) {
+  if (nearMisses.length === 0) return null;
+  return (
+    <div className="space-y-0.5 border-t border-stone-800/60 pt-1.5">
+      <p className="text-[10px] font-semibold uppercase tracking-wide text-stone-600">
+        Just out of reach
+      </p>
+      {nearMisses.map((m) => (
+        <div
+          key={m.slotKey}
+          className="flex flex-wrap items-baseline gap-x-2 text-[11px] text-stone-500"
+        >
+          <span className="w-16 shrink-0 uppercase tracking-wide text-stone-600">
+            {SLOT_LABELS[m.slotKey]}
+          </span>
+          <a
+            href={wikiUrl(m.item.name)}
+            target="_blank"
+            rel="noreferrer"
+            className="text-stone-400 hover:text-amber-300 hover:underline"
+          >
+            {m.item.name}
+          </a>
+          <span className="tabular-nums">
+            {m.gain > 0 ? `+${m.gain}` : `+${m.defGain} def`}
+          </span>
+          <span className="ml-auto text-stone-600">
+            {m.reason === "locked" ? (
+              <>
+                {m.owned && <span className="mr-1 text-emerald-500/80">in your bank ·</span>}
+                equip at{" "}
+                {m.locks
+                  .slice(0, 3)
+                  .map((l) =>
+                    l.type === "level"
+                      ? `${l.skill} ${l.required}`
+                      : `quest: ${questName(l.key)}`,
+                  )
+                  .join(" · ")}
+              </>
+            ) : m.reason === "over-budget" ? (
+              <>
+                {formatPrice(m.price ?? 0)}
+                {coins !== null && ` — over your ${formatPrice(coins)}`}
+              </>
+            ) : (
+              "untradeable — earn it"
+            )}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------- slot row */
 
 function SlotRow({
@@ -1658,13 +1759,70 @@ function SlotRow({
   check,
   style,
   planned,
+  upgrade,
 }: {
   slotLabel: string;
   check: ItemCheck;
   style: string;
   planned: Set<string>;
+  /** applied comfort upgrade — the row shows the upgraded item as the pick
+   *  with the wiki's preset item noted underneath */
+  upgrade?: SlotUpgrade;
 }) {
   const { item, owned, locks, price, affordable } = check;
+
+  // applied view: the upgraded item IS the recommendation (candidates are
+  // equip-unlocked by construction, so no locks to render)
+  if (upgrade) {
+    return (
+      <div className="px-3 py-2 flex flex-wrap items-center gap-x-2 gap-y-1 bg-emerald-950/10">
+        <span className="w-16 shrink-0 text-[11px] uppercase tracking-wide text-stone-500">
+          {slotLabel}
+        </span>
+        <a
+          href={wikiUrl(upgrade.toItem.name)}
+          target="_blank"
+          rel="noreferrer"
+          className="text-sm font-medium text-emerald-200 hover:text-amber-300 hover:underline"
+        >
+          {upgrade.toItem.name}
+        </a>
+
+        {/* stat chips for the upgraded item */}
+        <span className="flex flex-wrap gap-1">
+          {statChips(upgrade.toItem, style).map((c) => (
+            <span
+              key={c.label}
+              className="rounded bg-stone-900 px-1.5 py-0.5 text-[10px] tabular-nums text-stone-400"
+            >
+              +{c.value} {c.label}
+            </span>
+          ))}
+        </span>
+
+        <span className="text-[11px] text-stone-500">
+          wiki: {check.name}
+          <span className="ml-1 tabular-nums text-emerald-400/90">
+            {upgrade.gain > 0 ? `+${upgrade.gain} score` : `+${upgrade.defGain} def`}
+          </span>
+        </span>
+
+        <span className="ml-auto flex flex-wrap items-center gap-1.5">
+          {upgrade.source === "owned" ? (
+            <Badge className="border-emerald-800/50 bg-emerald-950/40 text-emerald-300">
+              <CheckCircle2 className="h-3 w-3 mr-0.5" aria-hidden />
+              in your bank
+            </Badge>
+          ) : (
+            <Badge className="border-amber-800/50 bg-amber-950/30 text-amber-300">
+              buy · {formatPrice(upgrade.price ?? 0)}
+            </Badge>
+          )}
+        </span>
+      </div>
+    );
+  }
+
   return (
     <div className="px-3 py-2 flex flex-wrap items-center gap-x-2 gap-y-1">
       <span className="w-16 shrink-0 text-[11px] uppercase tracking-wide text-stone-500">
