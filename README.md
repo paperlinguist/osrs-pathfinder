@@ -99,6 +99,10 @@ visitor's browser (with export/import character backups in-app).
   dragon-tier crossbow). The pool reaches past the presets where it matters —
   dragon crossbow, torture/zenyte jewellery, primordial/eternal boots,
   ferocious gloves, toxic trident.
+  By default the loadout rows themselves show the **optimized picks** (best
+  gear you own or can afford per slot, with the wiki choice noted
+  underneath) — an **Enable owned upgrades** switch above the presets flips
+  back to the wiki presets as written; the choice persists.
   Boss cards carry a **gear ✓** chip when at least one preset is fieldable
   from your bank and budget today (tooltip names which), and each preset's
   rollup badges **fieldable today** when everything in it is owned or within
