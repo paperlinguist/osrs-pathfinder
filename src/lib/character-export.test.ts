@@ -62,6 +62,14 @@ describe("ownedKey normalization", () => {
     expect(ownedKey("Ring of dueling(8)")).toBe("ring of dueling");
     expect(ownedKey("Black d'hide body")).toBe("black d hide body");
   });
+
+  it("strips barrows degradation counters so degraded pieces match", () => {
+    expect(ownedKey("Karil's leathertop 25")).toBe(ownedKey("Karil's leathertop"));
+    expect(ownedKey("Ahrim's hood 0")).toBe(ownedKey("Ahrim's hood"));
+    expect(ownedKey("Karil's leatherskirt 100")).toBe(ownedKey("Karil's leatherskirt"));
+    // dosed jewellery still keys without its dose, not double-stripped
+    expect(ownedKey("Amulet of glory(4)")).toBe("amulet of glory");
+  });
 });
 
 describe("owned-items merging", () => {

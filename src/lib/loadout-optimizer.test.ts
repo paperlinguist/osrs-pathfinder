@@ -315,6 +315,18 @@ describe("optimizeLoadout", () => {
     expect(r!.nearMisses.find((m) => m.slotKey === "neck")!.owned).toBe(false);
   });
 
+  it("counts degraded barrows pieces in the bank as owned", () => {
+    // RuneLite exports the degradation counter in the name — "leathertop 25"
+    // must match the pool's repaired "Karil's leathertop" (see ownedKey)
+    const r = opt("fight-caves", "Budget", {
+      owned: ["Karil's leathertop 25", "Karil's leatherskirt 0"],
+      coins: 0,
+    });
+    const body = r!.upgrades.find((u) => u.slotKey === "body");
+    expect(body).toMatchObject({ toItem: { name: "Karil's leathertop" }, source: "owned" });
+    expect(r!.upgrades.find((u) => u.slotKey === "legs")!.toItem.name).toBe("Karil's leatherskirt");
+  });
+
   it("returns null without an items import and for note-only presets", () => {
     const boss = BOSS_BY_KEY["fight-caves"];
     const preset = boss.presets[0];

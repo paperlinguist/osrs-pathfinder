@@ -125,6 +125,12 @@ export function ownedKey(name: string): string {
     .replace(/#.*$/, "")
     .replace(/\(\d+\)\s*$/, "")
     .replace(/[^a-z0-9]+/g, " ")
+    // barrows degradation state rides in the name ("Karil's leathertop 25",
+    // "Ahrim's hood 0" from the chest) — strip the trailing counter so a
+    // partially-degraded piece you own matches the pool's repaired name.
+    // No gear-pool name ends in a bare number, so this can't over-merge;
+    // dosed "(4)" potions were already stripped by the rule above.
+    .replace(/ \d{1,3}$/, "")
     .trim();
 }
 
