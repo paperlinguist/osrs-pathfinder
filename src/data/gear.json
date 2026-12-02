@@ -6,7 +6,7 @@
    "OSRS Wiki — requirement overrides marked per-item in `override`",
    "Jagex item DB API — GE price snapshot; price null = untradeable or unfetchable"
   ],
-  "priceSnapshot": "2026-11-23T21:15:26.865Z",
+  "priceSnapshot": "2026-12-02T04:25:06.227Z",
   "items": 88
  },
  "items": [
@@ -37,7 +37,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 56
+   "price": 68
   },
   {
    "id": 10499,
@@ -95,7 +95,7 @@
    "reqLevels": {},
    "reqQuests": [],
    "override": null,
-   "price": 12100
+   "price": 11600
   },
   {
    "id": 9304,
@@ -152,7 +152,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 9166
+   "price": 9063
   },
   {
    "id": 2503,
@@ -182,7 +182,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 7353
+   "price": 7214
   },
   {
    "id": 2491,
@@ -211,7 +211,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 2202
+   "price": 2287
   },
   {
    "id": 2497,
@@ -240,7 +240,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 3433
+   "price": 3552
   },
   {
    "id": 6328,
@@ -270,7 +270,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 319
+   "price": 292
   },
   {
    "id": 6733,
@@ -297,7 +297,7 @@
    "reqLevels": {},
    "reqQuests": [],
    "override": null,
-   "price": 2000000
+   "price": 1900000
   },
   {
    "id": 4732,
@@ -327,7 +327,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 54800
+   "price": 48300
   },
   {
    "id": 19547,
@@ -356,7 +356,7 @@
    },
    "reqQuests": [],
    "override": "wiki: 75 Hitpoints (missing from cache dataset)",
-   "price": 15100000
+   "price": 16800000
   },
   {
    "id": 21944,
@@ -385,7 +385,7 @@
    },
    "reqQuests": [],
    "override": "wiki: dragon bolts require 64 Ranged (cache has none)",
-   "price": 2788
+   "price": 2756
   },
   {
    "id": 11785,
@@ -415,7 +415,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 26400000
+   "price": 28800000
   },
   {
    "id": 4736,
@@ -445,7 +445,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 652100
+   "price": 710900
   },
   {
    "id": 7462,
@@ -504,7 +504,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 258900
+   "price": 391300
   },
   {
    "id": 2577,
@@ -533,7 +533,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 33100000
+   "price": 35800000
   },
   {
    "id": 11826,
@@ -563,7 +563,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 8300000
+   "price": 8200000
   },
   {
    "id": 22109,
@@ -622,7 +622,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 33100000
+   "price": 32600000
   },
   {
    "id": 11830,
@@ -652,7 +652,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 24500000
+   "price": 24600000
   },
   {
    "id": 13237,
@@ -682,7 +682,7 @@
    },
    "reqQuests": [],
    "override": "wiki: 75 Ranged + 75 Defence (missing from cache dataset)",
-   "price": 33500000
+   "price": 36700000
   },
   {
    "id": 21298,
@@ -711,7 +711,7 @@
    },
    "reqQuests": [],
    "override": "wiki: obsidian armour requires 60 Defence (cape excepted)",
-   "price": 614500
+   "price": 510800
   },
   {
    "id": 6568,
@@ -738,7 +738,7 @@
    "reqLevels": {},
    "reqQuests": [],
    "override": null,
-   "price": 323900
+   "price": 382800
   },
   {
    "id": 11128,
@@ -765,7 +765,7 @@
    "reqLevels": {},
    "reqQuests": [],
    "override": null,
-   "price": 2000000
+   "price": 2200000
   },
   {
    "id": 6523,
@@ -795,7 +795,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 403400
+   "price": 429500
   },
   {
    "id": 12954,
@@ -853,7 +853,7 @@
    },
    "reqQuests": [],
    "override": "wiki: obsidian armour requires 60 Defence (cape excepted)",
-   "price": 861500
+   "price": 880300
   },
   {
    "id": 11118,
@@ -880,7 +880,7 @@
    "reqLevels": {},
    "reqQuests": [],
    "override": null,
-   "price": 12300
+   "price": 12100
   },
   {
    "id": 21304,
@@ -909,7 +909,7 @@
    },
    "reqQuests": [],
    "override": "wiki: obsidian armour requires 60 Defence (cape excepted)",
-   "price": 757900
+   "price": 741100
   },
   {
    "id": 11840,
@@ -938,7 +938,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 138900
+   "price": 139800
   },
   {
    "id": 6737,
@@ -965,7 +965,7 @@
    "reqLevels": {},
    "reqQuests": [],
    "override": null,
-   "price": 3300000
+   "price": 3500000
   },
   {
    "id": 10828,
@@ -996,7 +996,7 @@
     "fremennik isles"
    ],
    "override": null,
-   "price": 35500
+   "price": 34400
   },
   {
    "id": 6570,
@@ -1052,7 +1052,7 @@
    "reqLevels": {},
    "reqQuests": [],
    "override": null,
-   "price": 2000000
+   "price": 2200000
   },
   {
    "id": 4151,
@@ -1082,7 +1082,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 653400
+   "price": 635400
   },
   {
    "id": 11832,
@@ -1111,7 +1111,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 17300000
+   "price": 18400000
   },
   {
    "id": 11834,
@@ -1140,7 +1140,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 11600000
+   "price": 12300000
   },
   {
    "id": 4089,
@@ -1170,7 +1170,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 10800
+   "price": 10200
   },
   {
    "id": 2412,
@@ -1228,7 +1228,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 283500
+   "price": 271100
   },
   {
    "id": 1409,
@@ -1291,7 +1291,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 71100
+   "price": 71300
   },
   {
    "id": 4095,
@@ -1321,7 +1321,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 5539
+   "price": 5392
   },
   {
    "id": 4093,
@@ -1351,7 +1351,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 47100
+   "price": 47300
   },
   {
    "id": 4097,
@@ -1381,7 +1381,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 5546
+   "price": 5583
   },
   {
    "id": 2552,
@@ -1408,7 +1408,7 @@
    "reqLevels": {},
    "reqQuests": [],
    "override": null,
-   "price": 821
+   "price": 804
   },
   {
    "id": 12658,
@@ -1470,7 +1470,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 20600
+   "price": 20700
   },
   {
    "id": 1725,
@@ -1497,7 +1497,7 @@
    "reqLevels": {},
    "reqQuests": [],
    "override": null,
-   "price": 1348
+   "price": 1381
   },
   {
    "id": 1333,
@@ -1527,7 +1527,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 15100
+   "price": 15000
   },
   {
    "id": 1201,
@@ -1556,7 +1556,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 32000
+   "price": 32100
   },
   {
    "id": 1127,
@@ -1616,7 +1616,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 1388
+   "price": 1446
   },
   {
    "id": 1079,
@@ -1672,7 +1672,7 @@
    "reqLevels": {},
    "reqQuests": [],
    "override": null,
-   "price": 70
+   "price": 56
   },
   {
    "id": 1731,
@@ -1699,7 +1699,7 @@
    "reqLevels": {},
    "reqQuests": [],
    "override": null,
-   "price": 2353
+   "price": 2268
   },
   {
    "id": 890,
@@ -1756,7 +1756,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 152
+   "price": 148
   },
   {
    "id": 1135,
@@ -1788,7 +1788,7 @@
     "dragon slayer i"
    ],
    "override": null,
-   "price": 4413
+   "price": 4351
   },
   {
    "id": 1099,
@@ -1817,7 +1817,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 2266
+   "price": 2143
   },
   {
    "id": 4708,
@@ -1847,7 +1847,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 216400
+   "price": 177100
   },
   {
    "id": 11907,
@@ -1907,7 +1907,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 961600
+   "price": 1200000
   },
   {
    "id": 4714,
@@ -1937,7 +1937,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 1000000
+   "price": 1200000
   },
   {
    "id": 6731,
@@ -1964,7 +1964,7 @@
    "reqLevels": {},
    "reqQuests": [],
    "override": null,
-   "price": 601000
+   "price": 640500
   },
   {
    "id": 12926,
@@ -2022,7 +2022,7 @@
    "reqLevels": {},
    "reqQuests": [],
    "override": null,
-   "price": 122
+   "price": 135
   },
   {
    "id": 777,
@@ -2080,7 +2080,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 190
+   "price": 193
   },
   {
    "id": 21012,
@@ -2108,7 +2108,7 @@
    "reqLevels": {},
    "reqQuests": [],
    "override": null,
-   "price": 28600000
+   "price": 29500000
   },
   {
    "id": 11283,
@@ -2195,7 +2195,7 @@
     "dragon slayer i"
    ],
    "override": null,
-   "price": 120
+   "price": 103
   },
   {
    "id": 21946,
@@ -2224,7 +2224,7 @@
    },
    "reqQuests": [],
    "override": "wiki: dragon bolts require 64 Ranged (cache has none)",
-   "price": 2414
+   "price": 2675
   },
   {
    "id": 28792,
@@ -2282,7 +2282,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 682900
+   "price": 674100
   },
   {
    "id": 12821,
@@ -2313,7 +2313,7 @@
    },
    "reqQuests": [],
    "override": "wiki: 75 Defence + 70 Prayer + 65 Magic (cache has none)",
-   "price": 16100000
+   "price": 17100000
   },
   {
    "id": 22978,
@@ -2345,7 +2345,7 @@
     "barbarian training"
    ],
    "override": "wiki: 78 Attack + Barbarian Training (cache has none)",
-   "price": 39500000
+   "price": 41200000
   },
   {
    "id": 13263,
@@ -2376,7 +2376,7 @@
    },
    "reqQuests": [],
    "override": "wiki: 70 Attack + 70 Strength (cache has none)",
-   "price": 8600000
+   "price": 9100000
   },
   {
    "id": 21902,
@@ -2406,7 +2406,7 @@
    },
    "reqQuests": [],
    "override": "wiki: 64 Ranged (cache has none)",
-   "price": 423700
+   "price": 392000
   },
   {
    "id": 19553,
@@ -2435,7 +2435,7 @@
    },
    "reqQuests": [],
    "override": "wiki: 75 Hitpoints (cache has none)",
-   "price": 15000000
+   "price": 16600000
   },
   {
    "id": 13239,
@@ -2465,7 +2465,7 @@
    },
    "reqQuests": [],
    "override": "wiki: 75 Strength + 75 Defence (cache has none)",
-   "price": 16100000
+   "price": 16600000
   },
   {
    "id": 13235,
@@ -2495,7 +2495,7 @@
    },
    "reqQuests": [],
    "override": "wiki: 75 Magic + 75 Defence (cache has none)",
-   "price": 3800000
+   "price": 4000000
   },
   {
    "id": 19544,
@@ -2524,7 +2524,7 @@
    },
    "reqQuests": [],
    "override": null,
-   "price": 15000000
+   "price": 16900000
   },
   {
    "id": 22981,
